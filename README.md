@@ -152,5 +152,5 @@ The following settings are used on the author's own GL-MT6000 deployments:
 ### Included docs
 
 | Name | Purpose |
-|----------------|
-|`dns_he_dyndns_api_key.md` | An extensive document about backporting ACME HE DDNS API key functionality |
+|------|---------|
+|`dns_he_dyndns_api_key.md` | An extensive document about backporting ACME HE DDNS API key functionality into the existing package provided by GL.iNet |
