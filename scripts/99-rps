@@ -1,0 +1,5 @@
+#!/bin/sh
+[ -e /sys/class/net/eth0/queues/rx-0/rps_flow_cnt ] && \
+echo 128 > /sys/class/net/eth0/queues/rx-0/rps_flow_cnt
+[ -e /sys/class/net/eth1/queues/rx-0/rps_flow_cnt ] && \
+echo 128 > /sys/class/net/eth1/queues/rx-0/rps_flow_cnt
