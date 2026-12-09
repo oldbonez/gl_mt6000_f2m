@@ -133,7 +133,7 @@ The following settings are used on the author's own GL-MT6000 deployments:
       ├── dns_he_ddns.sh
       ├── f2m_backup.sh
       ├── flint_tune.sh
-      └── opkg-update.sh
+      └── opkg_update.sh
 </pre>
 
 ### Included configuration
@@ -144,7 +144,7 @@ The following settings are used on the author's own GL-MT6000 deployments:
 | Script | Purpose |
 |----------|----------|
 | `f2m_backup.sh` | Export packages, UCI configuration, system information, and sysupgrade backup |
-| `opkg-update.sh` | Reinstall packages from an exported package list |
+| `opkg_update.sh` | Reinstall packages from an exported package list |
 | `flint_tune.sh` | Apply baseline performance and tuning settings |
 | `dns_he_ddns.sh` | Hurricane Electric Dynamic DNS integration (hacked until GL_Inet decides to bring more recent ACME versions) |
 | `99-rps` | Packet steering and networking performance tuning |
