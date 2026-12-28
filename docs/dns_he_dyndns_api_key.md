@@ -303,7 +303,7 @@ Settings:
 ```text
 Enabled                Yes
 Use staging server     Yes
-Key size               ECC 256
+Key size               ECC 384
 Validation method      DNS
 DNS provider           dns_he_ddns
 Use for uhttpd         Enabled
@@ -327,7 +327,7 @@ uci set acme.test=cert
 uci set acme.test.enabled='1'
 uci set acme.test.use_staging='1'
 
-uci set acme.test.keylength='ec-256'
+uci set acme.test.keylength='ec-384'
 uci set acme.test.validation_method='dns'
 uci set acme.test.dns='dns_he_ddns'
 
@@ -350,7 +350,7 @@ uci set acme.test=cert
 uci set acme.test.enabled='1'
 uci set acme.test.use_staging='1'
 
-uci set acme.test.keylength='ec-256'
+uci set acme.test.keylength='ec-384'
 uci set acme.test.validation_method='dns'
 uci set acme.test.dns='dns_he_ddns'
 
@@ -630,6 +630,46 @@ foo.bar.oldbone.systems
 because wildcards only match a single DNS label.
 
 ---
+# Switching from the unofficial provider to the official one
+
+## Dump current config and delete old credentials
+
+1. Log into your router
+1. execute
+```text
+uci show acme > /tmp/acme_$(date +%Y%m%d%h%m)
+uci delete acme.host.credentials # replace host with the actual entry
+```
+
+## Add the DDNS key as the only credential
+
+```text
+uci add_list acme.host.credentials='HE_DDNS_KEY="xxxxxx"'
+uci commit acme
+uci show acme.host
+```
+1. verify leftovers from the old unofficial provider and delete them
+```text
+grep -n 'HE_DDNS' /etc/acme/account.conf          # look first
+sed -i '/^SAVED_HE_DDNS_\(HOSTNAME\|PASSWORD\)=/d' /etc/acme/account.conf
+```
+
+This way uci nvram settings are the only authorative source of truth
+
+## Testing the official provider
+
+Sample commands to test the switch. Adjust with your real values
+
+```text
+export HE_DDNS_KEY='xxxxx'
+/usr/lib/acme/acme.sh --home /tmp/acme-test --issue --server letsencrypt_test \
+  --accountemail yourmail@yourdomain.com --dns dns_he_ddns --keylength ec-384 \
+  -d xxxx.xxxx.systems --force --debug
+echo $?
+
+rm -rf /tmp/acme-test
+```
+
 
 # Tested Environment
 
